@@ -2,6 +2,8 @@
 
 # front-template-vue
 
+[![CI](https://github.com/obrenoalvim/front-template-vue/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/front-template-vue/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Template de frontend Vue 3 + Vite consumindo a API Laravel (`back-template-laravel`). Auth, i18n (en/pt), modo dark/light, formulários com validação traduzida, TanStack Query, SEO, Docker, e CI conectados pra uma feature de verdade ficar a um copy-paste de distância.
 
 ## Stack
