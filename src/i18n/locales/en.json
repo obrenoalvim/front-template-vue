@@ -9,7 +9,6 @@
   "home": {
     "title": "front-template-vue",
     "description": "Vue 3 + Vite frontend consuming the Laravel API.",
-    "getStarted": "Get started",
     "emailLabel": "Email",
     "subscribe": "Subscribe",
     "subscribed": "Thanks, check your inbox."

@@ -9,7 +9,6 @@
   "home": {
     "title": "front-template-vue",
     "description": "Frontend Vue 3 + Vite consumindo a API Laravel.",
-    "getStarted": "Começar",
     "emailLabel": "E-mail",
     "subscribe": "Inscrever",
     "subscribed": "Valeu, confira sua caixa de entrada."
@@ -81,7 +80,7 @@
   "admin": {
     "title": "Admin",
     "email": "E-mail",
-    "role": "Role"
+    "role": "Função"
   },
   "errors": {
     "generic": "Algo deu errado. Tente de novo."
