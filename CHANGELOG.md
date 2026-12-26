@@ -5,3 +5,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### Fixed
+
+- The app no longer hangs forever when the refresh token has expired: the session ends and the original error is reported.
+- Losing the connection while the session is being renewed no longer signs the user out.

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { api, refreshWithToken, setAuthToken, setRefreshHandler } from '@/lib/api-client'
+import { ApiError, api, refreshWithToken, setAuthToken, setRefreshHandler } from '@/lib/api-client'
 
 export interface User {
   id: number
@@ -49,8 +49,8 @@ export const useAuthStore = defineStore('auth', {
         const { accessToken, refreshToken } = await refreshWithToken(this.refreshToken)
         this.setTokens(accessToken, refreshToken)
         return accessToken
-      } catch {
-        await this.logout()
+      } catch (error) {
+        if (error instanceof ApiError && [401, 403].includes(error.status)) this.clearSession()
         return null
       }
     },
@@ -84,6 +84,10 @@ export const useAuthStore = defineStore('auth', {
           .post('/api/auth/logout', { refresh_token: this.refreshToken })
           .catch(() => undefined)
       }
+      this.clearSession()
+    },
+
+    clearSession() {
       this.user = null
       this.token = null
       this.refreshToken = null
@@ -121,12 +125,7 @@ export const useAuthStore = defineStore('auth', {
 
     async deleteAccount(password: string) {
       await api.delete('/api/account', { password })
-      this.user = null
-      this.token = null
-      this.refreshToken = null
-      localStorage.removeItem(TOKEN_KEY)
-      localStorage.removeItem(REFRESH_TOKEN_KEY)
-      setAuthToken(null)
+      this.clearSession()
     },
   },
 })
