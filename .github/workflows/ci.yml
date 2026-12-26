@@ -49,7 +49,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run build
       # auth.spec.ts self-skips without E2E_API_URL — this repo doesn't run the
       # Laravel API as a CI service, so only the backend-independent specs run here.
       # Wire a Laravel service container and set E2E_API_URL to unskip it.
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --project=chromium
