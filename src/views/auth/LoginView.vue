@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useForm } from 'vee-validate'
-import { toTypedSchema } from '@vee-validate/zod'
+import { toTypedSchema } from '@/lib/typed-schema'
 import { z } from 'zod'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
