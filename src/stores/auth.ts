@@ -11,6 +11,7 @@ export interface User {
 
 const TOKEN_KEY = 'auth_token'
 const REFRESH_TOKEN_KEY = 'auth_refresh_token'
+const STORAGE_SYNC_MS = 300
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -44,15 +45,27 @@ export const useAuthStore = defineStore('auth', {
 
     /** Registered as the api-client's 401 handler — not called directly elsewhere. */
     async refreshSession(): Promise<string | null> {
-      if (!this.refreshToken) return null
-      try {
-        const { accessToken, refreshToken } = await refreshWithToken(this.refreshToken)
-        this.setTokens(accessToken, refreshToken)
-        return accessToken
-      } catch (error) {
-        if (error instanceof ApiError && [401, 403].includes(error.status)) this.clearSession()
-        return null
+      const renew = async (refused?: string): Promise<string | null> => {
+        const storedRefreshToken = localStorage.getItem(REFRESH_TOKEN_KEY)
+        if (!storedRefreshToken || storedRefreshToken === refused) {
+          if (this.refreshToken) this.clearSession()
+          return null
+        }
+        try {
+          const { accessToken, refreshToken } = await refreshWithToken(storedRefreshToken)
+          this.setTokens(accessToken, refreshToken)
+          return accessToken
+        } catch (error) {
+          if (!(error instanceof ApiError) || ![401, 403].includes(error.status)) return null
+          if (refused) {
+            this.clearSession()
+            return null
+          }
+          await new Promise((resolve) => setTimeout(resolve, STORAGE_SYNC_MS))
+          return renew(storedRefreshToken)
+        }
       }
+      return navigator.locks ? navigator.locks.request('auth-refresh', () => renew()) : renew()
     },
 
     async register(payload: {
