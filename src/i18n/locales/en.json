@@ -82,6 +82,11 @@
     "email": "Email",
     "role": "Role"
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address may be wrong or the page may have moved.",
+    "back": "Back to home"
+  },
   "errors": {
     "generic": "Something went wrong. Try again."
   }
