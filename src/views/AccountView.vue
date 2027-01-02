@@ -75,7 +75,7 @@ async function onDeleteAccount() {
   <div class="flex max-w-sm flex-col gap-6">
     <Card>
       <CardHeader>
-        <CardTitle>{{ t('account.title') }}</CardTitle>
+        <CardTitle as="h1">{{ t('account.title') }}</CardTitle>
       </CardHeader>
       <CardContent v-if="!isLoading && user" class="flex flex-col gap-1 text-sm">
         <p>

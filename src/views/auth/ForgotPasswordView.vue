@@ -33,7 +33,7 @@ const onSubmit = handleSubmit(async (values) => {
 <template>
   <Card class="max-w-sm">
     <CardHeader>
-      <CardTitle>{{ t('auth.forgot.title') }}</CardTitle>
+      <CardTitle as="h1">{{ t('auth.forgot.title') }}</CardTitle>
       <CardDescription>{{ t('auth.forgot.description') }}</CardDescription>
     </CardHeader>
     <CardContent>

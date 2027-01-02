@@ -12,7 +12,7 @@ usePageSeo({ title: t('notFound.title'), description: t('notFound.description') 
 <template>
   <Card class="max-w-md">
     <CardHeader>
-      <CardTitle>{{ t('notFound.title') }}</CardTitle>
+      <CardTitle as="h1">{{ t('notFound.title') }}</CardTitle>
       <CardDescription>{{ t('notFound.description') }}</CardDescription>
     </CardHeader>
     <CardContent>

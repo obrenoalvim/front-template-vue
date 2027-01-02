@@ -1,5 +1,9 @@
+<script setup lang="ts">
+withDefaults(defineProps<{ as?: 'h1' | 'h2' | 'h3' }>(), { as: 'h2' })
+</script>
+
 <template>
-  <h3 class="font-semibold leading-none tracking-tight">
+  <component :is="as" class="font-semibold leading-none tracking-tight">
     <slot />
-  </h3>
+  </component>
 </template>
