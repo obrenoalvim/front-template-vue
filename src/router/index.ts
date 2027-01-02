@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import { DEFAULT_LOCALE, detectLocale, isSupportedLocale, setLocale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
+import { toastError } from '@/lib/toast'
+import { clearLoadErrorMark, handleLoadError } from '@/router/load-error'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -55,6 +57,19 @@ const router = createRouter({
       redirect: (to) => `/${detectLocale()}${to.path === '/' ? '' : to.path}`,
     },
   ],
+})
+
+router.onError((error, to) =>
+  handleLoadError(error, router.resolve(to.fullPath).href, {
+    storage: sessionStorage,
+    online: navigator.onLine,
+    assign: (href) => window.location.assign(href),
+    notify: toastError,
+  }),
+)
+
+router.afterEach((_to, _from, failure) => {
+  if (!failure) clearLoadErrorMark(sessionStorage)
 })
 
 // Single centralized guard: syncs the active locale, then enforces auth on protected routes.
