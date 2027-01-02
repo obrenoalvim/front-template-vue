@@ -82,6 +82,11 @@
     "email": "E-mail",
     "role": "Função"
   },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "O endereço pode estar errado ou a página pode ter mudado de lugar.",
+    "back": "Voltar ao início"
+  },
   "errors": {
     "generic": "Algo deu errado. Tente de novo."
   }

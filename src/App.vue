@@ -23,8 +23,8 @@ function logout() {
 
 <template>
   <div class="min-h-screen bg-background text-foreground">
-    <header class="flex items-center justify-between border-b px-6 py-4">
-      <nav class="flex gap-4 text-sm font-medium">
+    <header class="flex flex-wrap items-center justify-between gap-y-2 border-b px-6 py-4">
+      <nav class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
         <LocaleLink to="/" class="hover:text-primary">{{ t('nav.home') }}</LocaleLink>
         <LocaleLink v-if="auth.isAuthenticated" to="/account" class="hover:text-primary">{{
           t('nav.account')
@@ -33,7 +33,7 @@ function logout() {
           t('nav.admin')
         }}</LocaleLink>
       </nav>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <LocaleSwitcher />
         <ThemeToggle />
         <Button v-if="auth.isAuthenticated" variant="ghost" size="sm" @click="logout">{{
