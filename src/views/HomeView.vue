@@ -11,7 +11,7 @@ usePageSeo({ title: t('home.title'), description: t('home.description') })
 <template>
   <Card class="max-w-md">
     <CardHeader>
-      <CardTitle>{{ t('home.title') }}</CardTitle>
+      <CardTitle as="h1">{{ t('home.title') }}</CardTitle>
       <CardDescription>{{ t('home.description') }}</CardDescription>
     </CardHeader>
     <CardContent>

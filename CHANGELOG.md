@@ -14,3 +14,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unknown addresses under a locale, such as `/en/xyz`, show a not found page instead of redirecting forever.
 - The header wraps on narrow screens instead of making the page scroll sideways.
 - A page whose file fails to download reloads the app once to pick up a new version, then shows an error message instead of doing nothing.
+- Every page has one first level heading with its title, so screen reader users can find it.

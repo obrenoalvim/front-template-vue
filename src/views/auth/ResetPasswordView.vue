@@ -55,7 +55,7 @@ const onSubmit = handleSubmit(async (values) => {
 <template>
   <Card class="max-w-sm">
     <CardHeader>
-      <CardTitle>{{ t('auth.reset.title') }}</CardTitle>
+      <CardTitle as="h1">{{ t('auth.reset.title') }}</CardTitle>
     </CardHeader>
     <CardContent>
       <p v-if="missingLink" class="text-sm text-destructive">{{ t('auth.reset.invalidLink') }}</p>

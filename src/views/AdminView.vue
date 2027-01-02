@@ -19,7 +19,7 @@ const { data: users, isLoading } = useQuery({
   <div class="flex w-full max-w-2xl flex-col gap-6">
     <Card>
       <CardHeader>
-        <CardTitle>{{ t('admin.title') }}</CardTitle>
+        <CardTitle as="h1">{{ t('admin.title') }}</CardTitle>
       </CardHeader>
       <CardContent v-if="!isLoading && users">
         <table class="w-full text-sm">

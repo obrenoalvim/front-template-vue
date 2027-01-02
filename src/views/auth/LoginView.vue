@@ -44,7 +44,7 @@ const onSubmit = handleSubmit(async (values) => {
 <template>
   <Card class="max-w-sm">
     <CardHeader>
-      <CardTitle>{{ t('auth.login.title') }}</CardTitle>
+      <CardTitle as="h1">{{ t('auth.login.title') }}</CardTitle>
     </CardHeader>
     <CardContent>
       <form class="flex flex-col gap-3" novalidate @submit="onSubmit">
