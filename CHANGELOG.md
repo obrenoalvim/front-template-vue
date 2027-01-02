@@ -13,3 +13,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Two open tabs no longer end each other's session: each renewal uses the refresh token stored by the latest tab, and tabs renew one at a time.
 - Unknown addresses under a locale, such as `/en/xyz`, show a not found page instead of redirecting forever.
 - The header wraps on narrow screens instead of making the page scroll sideways.
+- A page whose file fails to download reloads the app once to pick up a new version, then shows an error message instead of doing nothing.
